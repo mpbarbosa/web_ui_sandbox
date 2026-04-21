@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "partitionIndex": 1,
+  "totalPartitions": 4,
+  "filesHash": "01b2e6f0",
+  "partitionLabels": [
+    "assets/js",
+    "assets/js (2)",
+    "src/ts",
+    "src/ts (2)"
+  ],
+  "updatedAt": "2026-04-21T22:11:50.536Z"
+}

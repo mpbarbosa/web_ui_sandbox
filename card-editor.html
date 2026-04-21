@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Card Editor | Web UI Sandbox</title>
+    <meta
+      name="description"
+      content="Interactive card editor page with a live preview and generated HTML, TypeScript, and CSS."
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body data-page="card-editor.html">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html">Web UI Sandbox</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a data-nav-link href="index.html">Home</a>
+          <a data-nav-link href="services.html">Services</a>
+          <a data-nav-link href="contact.html">Contact</a>
+          <a data-nav-link href="h1-editor.html">H1 Editor</a>
+          <a data-nav-link href="card-editor.html">Card Editor</a>
+          <a data-nav-link href="bootstrap-navbar-editor.html">Navbar Editor</a>
+          <a data-nav-link href="bootstrap-navbar-card-editor.html">Navbar + Card</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="container">
+          <p class="eyebrow">Interactive editor</p>
+          <h1>Build a reusable HTML card with live preview and code.</h1>
+          <p class="page-intro__text">
+            Edit the content card on the right and inspect the matching HTML,
+            TypeScript, and CSS below the preview.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container editor-layout">
+          <div class="editor-column">
+            <section class="editor-preview" aria-labelledby="card-preview-title">
+              <div class="editor-preview__header">
+                <p class="eyebrow">Preview</p>
+                <h2 id="card-preview-title">Rendered card</h2>
+              </div>
+              <div class="editor-canvas editor-canvas--card">
+                <article id="card-preview" class="generated-content-card">
+                  <img
+                    id="card-image"
+                    class="generated-content-card__media"
+                    alt=""
+                    hidden
+                  />
+                  <div class="generated-content-card__body">
+                    <div class="generated-content-card__meta">
+                      <p id="card-subtitle" class="generated-content-card__subtitle">
+                        Featured template
+                      </p>
+                      <p id="card-price" class="generated-content-card__price">$48</p>
+                    </div>
+                    <h3 id="card-title" class="generated-content-card__title">
+                      Reusable content card
+                    </h3>
+                    <p id="card-description" class="generated-content-card__description">
+                      Generate a flexible marketing card with a typed state model and
+                      code snippets that stay in sync with the preview.
+                    </p>
+                    <div class="generated-content-card__actions">
+                      <a id="card-button" class="generated-content-card__button" href="#learn-more">
+                        Learn more
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="editor-code" aria-labelledby="card-code-title">
+              <div class="editor-code__header">
+                <p class="eyebrow">Live code</p>
+                <h2 id="card-code-title">Generated HTML, TypeScript, and CSS</h2>
+              </div>
+
+              <div class="code-snippet-list">
+                <label class="code-snippet">
+                  <span>HTML</span>
+                  <textarea
+                    id="card-html-code"
+                    class="code-box"
+                    readonly
+                    spellcheck="false"
+                    rows="12"
+                  ></textarea>
+                </label>
+
+                <label class="code-snippet">
+                  <span>TypeScript</span>
+                  <textarea
+                    id="card-typescript-code"
+                    class="code-box"
+                    readonly
+                    spellcheck="false"
+                    rows="16"
+                  ></textarea>
+                </label>
+
+                <label class="code-snippet">
+                  <span>CSS</span>
+                  <textarea
+                    id="card-css-code"
+                    class="code-box"
+                    readonly
+                    spellcheck="false"
+                    rows="16"
+                  ></textarea>
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <aside class="editor-panel" aria-labelledby="card-editor-panel-title">
+            <div class="editor-panel__header">
+              <p class="eyebrow">Properties</p>
+              <h2 id="card-editor-panel-title">Edit the card</h2>
+            </div>
+
+            <form id="card-editor-form" class="editor-form">
+              <label class="control-group">
+                <span>Subtitle</span>
+                <input
+                  id="card-subtitle-input"
+                  name="card-subtitle-input"
+                  type="text"
+                  value="Featured template"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Price / meta</span>
+                <input
+                  id="card-price-input"
+                  name="card-price-input"
+                  type="text"
+                  value="$48"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Title</span>
+                <input
+                  id="card-title-input"
+                  name="card-title-input"
+                  type="text"
+                  value="Reusable content card"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Description</span>
+                <textarea
+                  id="card-description-input"
+                  name="card-description-input"
+                  rows="4"
+                >Generate a flexible marketing card with a typed state model and code snippets that stay in sync with the preview.</textarea>
+              </label>
+
+              <label class="control-group">
+                <span>Button label</span>
+                <input
+                  id="card-button-label-input"
+                  name="card-button-label-input"
+                  type="text"
+                  value="Learn more"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Button href text</span>
+                <input
+                  id="card-button-href-input"
+                  name="card-button-href-input"
+                  type="text"
+                  value="#learn-more"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Image URL</span>
+                <input
+                  id="card-image-input"
+                  name="card-image-input"
+                  type="url"
+                  value=""
+                  placeholder="https://example.com/image.jpg"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Background color</span>
+                <input
+                  id="card-background-color-input"
+                  name="card-background-color-input"
+                  type="color"
+                  value="#111827"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Text color</span>
+                <input
+                  id="card-text-color-input"
+                  name="card-text-color-input"
+                  type="color"
+                  value="#e5eefc"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Accent / button color</span>
+                <input
+                  id="card-accent-color-input"
+                  name="card-accent-color-input"
+                  type="color"
+                  value="#7dd3fc"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Text alignment</span>
+                <select id="card-text-align-input" name="card-text-align-input">
+                  <option value="left" selected>Left</option>
+                  <option value="center">Center</option>
+                  <option value="right">Right</option>
+                </select>
+              </label>
+
+              <label class="control-group">
+                <span>Padding</span>
+                <div class="control-inline">
+                  <input
+                    id="card-padding-input"
+                    name="card-padding-input"
+                    type="range"
+                    min="16"
+                    max="48"
+                    step="2"
+                    value="28"
+                  />
+                  <output id="card-padding-value" for="card-padding-input">28px</output>
+                </div>
+              </label>
+
+              <label class="control-group">
+                <span>Border radius</span>
+                <div class="control-inline">
+                  <input
+                    id="card-border-radius-input"
+                    name="card-border-radius-input"
+                    type="range"
+                    min="8"
+                    max="36"
+                    step="2"
+                    value="20"
+                  />
+                  <output id="card-border-radius-value" for="card-border-radius-input">20px</output>
+                </div>
+              </label>
+
+              <label class="control-group">
+                <span>Shadow depth</span>
+                <select id="card-shadow-depth-input" name="card-shadow-depth-input">
+                  <option value="none">None</option>
+                  <option value="soft" selected>Soft</option>
+                  <option value="medium">Medium</option>
+                  <option value="strong">Strong</option>
+                </select>
+              </label>
+            </form>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>Web UI Sandbox</p>
+        <p>&copy; <span data-current-year></span></p>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/card-editor.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "web_ui_sandbox",
+  "version": "1.0.0",
+  "description": "Web UI Sandbox (HTML, JavaScript/TypeScript and CSS)",
+  "private": true,
+  "scripts": {
+    "clean": "rm -rf assets/js",
+    "build": "npm run clean && tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mpbarbosa/web_ui_sandbox.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mpbarbosa/web_ui_sandbox/issues"
+  },
+  "homepage": "https://github.com/mpbarbosa/web_ui_sandbox#readme",
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

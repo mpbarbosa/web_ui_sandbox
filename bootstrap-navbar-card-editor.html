@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bootstrap Navbar + Card Editor | Web UI Sandbox</title>
+    <meta
+      name="description"
+      content="Interactive Bootstrap navbar and card editor with a live preview and generated HTML, TypeScript, and CSS."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body data-page="bootstrap-navbar-card-editor.html">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html">Web UI Sandbox</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a data-nav-link href="index.html">Home</a>
+          <a data-nav-link href="services.html">Services</a>
+          <a data-nav-link href="contact.html">Contact</a>
+          <a data-nav-link href="h1-editor.html">H1 Editor</a>
+          <a data-nav-link href="card-editor.html">Card Editor</a>
+          <a data-nav-link href="bootstrap-navbar-editor.html">Navbar Editor</a>
+          <a data-nav-link href="bootstrap-navbar-card-editor.html">Navbar + Card</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="container">
+          <p class="eyebrow">Interactive editor</p>
+          <h1>Compose a Bootstrap navbar whose collapse reveals a content card.</h1>
+          <p class="page-intro__text">
+            Configure the navbar and the nested card on the right to keep the live
+            preview and generated code in sync.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container editor-layout">
+          <div class="editor-column">
+            <section class="editor-preview" aria-labelledby="navbar-card-preview-title">
+              <div class="editor-preview__header">
+                <p class="eyebrow">Preview</p>
+                <h2 id="navbar-card-preview-title">Rendered navbar with nested card</h2>
+              </div>
+              <div class="editor-canvas editor-canvas--navbar">
+                <div class="navbar-preview-shell">
+                  <div class="navbar-preview-frame">
+                    <div
+                      id="navbar-card-preview-surface"
+                      class="navbar-preview-backdrop navbar-preview-backdrop--combined"
+                    ></div>
+                  </div>
+                  <p class="navbar-preview-hint">
+                    Tip: use <strong>Always collapsed</strong> to test the toggler,
+                    then open the menu to reveal the nested card.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section class="editor-code" aria-labelledby="navbar-card-code-title">
+              <div class="editor-code__header">
+                <p class="eyebrow">Live code</p>
+                <h2 id="navbar-card-code-title">Generated HTML, TypeScript, and CSS</h2>
+              </div>
+
+              <div class="code-snippet-list">
+                <label class="code-snippet">
+                  <span>HTML</span>
+                  <textarea
+                    id="navbar-card-html-code"
+                    class="code-box"
+                    readonly
+                    spellcheck="false"
+                    rows="28"
+                  ></textarea>
+                </label>
+
+                <label class="code-snippet">
+                  <span>TypeScript</span>
+                  <textarea
+                    id="navbar-card-typescript-code"
+                    class="code-box"
+                    readonly
+                    spellcheck="false"
+                    rows="30"
+                  ></textarea>
+                </label>
+
+                <label class="code-snippet">
+                  <span>CSS</span>
+                  <textarea
+                    id="navbar-card-css-code"
+                    class="code-box"
+                    readonly
+                    spellcheck="false"
+                    rows="26"
+                  ></textarea>
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <aside class="editor-panel" aria-labelledby="navbar-card-editor-panel-title">
+            <div class="editor-panel__header">
+              <p class="eyebrow">Properties</p>
+              <h2 id="navbar-card-editor-panel-title">Edit the navbar and card</h2>
+            </div>
+
+            <form id="bootstrap-navbar-card-editor-form" class="editor-form">
+              <section
+                class="editor-form__section"
+                aria-labelledby="navbar-settings-title"
+                data-editor-section="navbar"
+              >
+                <div class="editor-form__section-header">
+                  <p class="eyebrow">Navbar</p>
+                  <h3 id="navbar-settings-title">Collapse shell</h3>
+                </div>
+
+                <label class="control-group">
+                  <span>Brand text</span>
+                  <input
+                    id="navbar-card-brand-text-input"
+                    name="navbar-card-brand-text-input"
+                    type="text"
+                    value="Product Deck"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Brand href</span>
+                  <input
+                    id="navbar-card-brand-href-input"
+                    name="navbar-card-brand-href-input"
+                    type="text"
+                    value="#top"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Link 1 label</span>
+                  <input
+                    id="navbar-card-link-1-label-input"
+                    name="navbar-card-link-1-label-input"
+                    type="text"
+                    value="Overview"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Link 1 href</span>
+                  <input
+                    id="navbar-card-link-1-href-input"
+                    name="navbar-card-link-1-href-input"
+                    type="text"
+                    value="#overview"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Link 2 label</span>
+                  <input
+                    id="navbar-card-link-2-label-input"
+                    name="navbar-card-link-2-label-input"
+                    type="text"
+                    value="Features"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Link 2 href</span>
+                  <input
+                    id="navbar-card-link-2-href-input"
+                    name="navbar-card-link-2-href-input"
+                    type="text"
+                    value="#features"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Link 3 label</span>
+                  <input
+                    id="navbar-card-link-3-label-input"
+                    name="navbar-card-link-3-label-input"
+                    type="text"
+                    value="Pricing"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Link 3 href</span>
+                  <input
+                    id="navbar-card-link-3-href-input"
+                    name="navbar-card-link-3-href-input"
+                    type="text"
+                    value="#pricing"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Active link</span>
+                  <select
+                    id="navbar-card-active-link-input"
+                    name="navbar-card-active-link-input"
+                  >
+                    <option value="none">None</option>
+                    <option value="1" selected>Link 1</option>
+                    <option value="2">Link 2</option>
+                    <option value="3">Link 3</option>
+                  </select>
+                </label>
+
+                <label class="control-group">
+                  <span>Theme mode</span>
+                  <select id="navbar-card-theme-input" name="navbar-card-theme-input">
+                    <option value="dark" selected>Dark</option>
+                    <option value="light">Light</option>
+                  </select>
+                </label>
+
+                <label class="control-group">
+                  <span>Expand breakpoint</span>
+                  <select
+                    id="navbar-card-expand-mode-input"
+                    name="navbar-card-expand-mode-input"
+                  >
+                    <option value="collapsed">Always collapsed</option>
+                    <option value="sm">Expand from sm</option>
+                    <option value="md">Expand from md</option>
+                    <option value="lg" selected>Expand from lg</option>
+                    <option value="xl">Expand from xl</option>
+                    <option value="xxl">Expand from xxl</option>
+                    <option value="expanded">Always expanded</option>
+                  </select>
+                </label>
+
+                <label class="control-group">
+                  <span>Content width</span>
+                  <select
+                    id="navbar-card-container-mode-input"
+                    name="navbar-card-container-mode-input"
+                  >
+                    <option value="centered" selected>Centered</option>
+                    <option value="fluid">Fluid</option>
+                  </select>
+                </label>
+
+                <label class="control-group">
+                  <span>Navbar shadow depth</span>
+                  <select
+                    id="navbar-card-shadow-depth-input"
+                    name="navbar-card-shadow-depth-input"
+                  >
+                    <option value="none">None</option>
+                    <option value="sm">Soft</option>
+                    <option value="md" selected>Medium</option>
+                    <option value="lg">Strong</option>
+                  </select>
+                </label>
+
+                <label class="control-group">
+                  <span>Navbar background color</span>
+                  <input
+                    id="navbar-card-background-color-input"
+                    name="navbar-card-background-color-input"
+                    type="color"
+                    value="#0f172a"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Navbar text color</span>
+                  <input
+                    id="navbar-card-text-color-input"
+                    name="navbar-card-text-color-input"
+                    type="color"
+                    value="#e5eefc"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Navbar accent color</span>
+                  <input
+                    id="navbar-card-accent-color-input"
+                    name="navbar-card-accent-color-input"
+                    type="color"
+                    value="#7dd3fc"
+                  />
+                </label>
+              </section>
+
+              <section
+                class="editor-form__section"
+                aria-labelledby="card-settings-title"
+                data-editor-section="card"
+              >
+                <div class="editor-form__section-header">
+                  <p class="eyebrow">Card</p>
+                  <h3 id="card-settings-title">Nested content block</h3>
+                </div>
+
+                <label class="control-group">
+                  <span>Subtitle</span>
+                  <input
+                    id="navbar-card-subtitle-input"
+                    name="navbar-card-subtitle-input"
+                    type="text"
+                    value="Featured inside collapse"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Price / meta</span>
+                  <input
+                    id="navbar-card-price-input"
+                    name="navbar-card-price-input"
+                    type="text"
+                    value="$64"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Title</span>
+                  <input
+                    id="navbar-card-title-input"
+                    name="navbar-card-title-input"
+                    type="text"
+                    value="Launch-ready promo card"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Description</span>
+                  <textarea
+                    id="navbar-card-description-input"
+                    name="navbar-card-description-input"
+                    rows="4"
+                  >Reveal a supporting content card directly inside the Bootstrap navbar collapse area to highlight a featured offer, update, or CTA.</textarea>
+                </label>
+
+                <label class="control-group">
+                  <span>Button label</span>
+                  <input
+                    id="navbar-card-button-label-input"
+                    name="navbar-card-button-label-input"
+                    type="text"
+                    value="Open details"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Button href</span>
+                  <input
+                    id="navbar-card-button-href-input"
+                    name="navbar-card-button-href-input"
+                    type="text"
+                    value="#details"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Image URL</span>
+                  <input
+                    id="navbar-card-image-input"
+                    name="navbar-card-image-input"
+                    type="url"
+                    value=""
+                    placeholder="https://example.com/image.jpg"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Card background color</span>
+                  <input
+                    id="navbar-card-card-background-color-input"
+                    name="navbar-card-card-background-color-input"
+                    type="color"
+                    value="#111827"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Card text color</span>
+                  <input
+                    id="navbar-card-card-text-color-input"
+                    name="navbar-card-card-text-color-input"
+                    type="color"
+                    value="#e5eefc"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Card accent / button color</span>
+                  <input
+                    id="navbar-card-card-accent-color-input"
+                    name="navbar-card-card-accent-color-input"
+                    type="color"
+                    value="#7dd3fc"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Card padding</span>
+                  <div class="control-inline">
+                    <input
+                      id="navbar-card-padding-input"
+                      name="navbar-card-padding-input"
+                      type="range"
+                      min="16"
+                      max="48"
+                      step="2"
+                      value="28"
+                    />
+                    <output id="navbar-card-padding-value" for="navbar-card-padding-input"
+                      >28px</output
+                    >
+                  </div>
+                </label>
+
+                <label class="control-group">
+                  <span>Card border radius</span>
+                  <div class="control-inline">
+                    <input
+                      id="navbar-card-border-radius-input"
+                      name="navbar-card-border-radius-input"
+                      type="range"
+                      min="8"
+                      max="36"
+                      step="2"
+                      value="20"
+                    />
+                    <output
+                      id="navbar-card-border-radius-value"
+                      for="navbar-card-border-radius-input"
+                      >20px</output
+                    >
+                  </div>
+                </label>
+
+                <label class="control-group">
+                  <span>Card shadow depth</span>
+                  <select
+                    id="navbar-card-card-shadow-depth-input"
+                    name="navbar-card-card-shadow-depth-input"
+                  >
+                    <option value="none">None</option>
+                    <option value="soft" selected>Soft</option>
+                    <option value="medium">Medium</option>
+                    <option value="strong">Strong</option>
+                  </select>
+                </label>
+              </section>
+            </form>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>Web UI Sandbox</p>
+        <p>&copy; <span data-current-year></span></p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="assets/js/bootstrap-navbar-card-editor.js"></script>
+  </body>
+</html>

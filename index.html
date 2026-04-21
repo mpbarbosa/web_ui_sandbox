@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web UI Sandbox</title>
+    <meta
+      name="description"
+      content="A multi-page HTML, TypeScript, and CSS starter for experimenting with UI ideas."
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body data-page="index.html">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html">Web UI Sandbox</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a data-nav-link href="index.html">Home</a>
+          <a data-nav-link href="services.html">Services</a>
+          <a data-nav-link href="contact.html">Contact</a>
+          <a data-nav-link href="h1-editor.html">H1 Editor</a>
+          <a data-nav-link href="card-editor.html">Card Editor</a>
+          <a data-nav-link href="bootstrap-navbar-editor.html">Navbar Editor</a>
+          <a data-nav-link href="bootstrap-navbar-card-editor.html">Navbar + Card</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero__content">
+          <div>
+            <p class="eyebrow">Static starter</p>
+            <h1>Prototype multi-page experiences without a framework.</h1>
+            <p class="hero__text">
+              This scaffold keeps the stack simple: semantic HTML, shared CSS,
+              and modular TypeScript compiled to browser-ready JavaScript.
+            </p>
+            <div class="button-row">
+              <a class="button button--primary" href="services.html">Explore pages</a>
+              <a class="button button--secondary" href="contact.html">Start a brief</a>
+            </div>
+          </div>
+          <aside class="hero-card">
+            <p class="eyebrow">What is included</p>
+            <ul class="check-list">
+              <li>Seven linked HTML pages</li>
+              <li>One shared responsive stylesheet</li>
+              <li>TypeScript modules per page</li>
+              <li>Simple npm build and typecheck flow</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Highlights</p>
+            <h2>Built for quick iteration</h2>
+            <p>
+              The homepage content grid is rendered from TypeScript so it is easy
+              to evolve without hardcoding repeated markup.
+            </p>
+          </div>
+          <div id="home-highlights" class="card-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Workflow</p>
+            <h2>A straightforward front-end baseline</h2>
+          </div>
+          <div id="home-workflow" class="stack-list" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>Web UI Sandbox</p>
+        <p>&copy; <span data-current-year></span></p>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/index.js"></script>
+  </body>
+</html>

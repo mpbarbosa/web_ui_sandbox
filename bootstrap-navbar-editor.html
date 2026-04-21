@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bootstrap Navbar Editor | Web UI Sandbox</title>
+    <meta
+      name="description"
+      content="Interactive Bootstrap navbar editor with a live preview and generated HTML, TypeScript, and CSS."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body data-page="bootstrap-navbar-editor.html">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html">Web UI Sandbox</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a data-nav-link href="index.html">Home</a>
+          <a data-nav-link href="services.html">Services</a>
+          <a data-nav-link href="contact.html">Contact</a>
+          <a data-nav-link href="h1-editor.html">H1 Editor</a>
+          <a data-nav-link href="card-editor.html">Card Editor</a>
+          <a data-nav-link href="bootstrap-navbar-editor.html">Navbar Editor</a>
+          <a data-nav-link href="bootstrap-navbar-card-editor.html">Navbar + Card</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="container">
+          <p class="eyebrow">Interactive editor</p>
+          <h1>Compose a real Bootstrap navbar with live preview and code.</h1>
+          <p class="page-intro__text">
+            Adjust the navbar structure, theme, and colors on the right to update
+            a Bootstrap-powered preview and synchronized code snippets.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container editor-layout">
+          <div class="editor-column">
+            <section class="editor-preview" aria-labelledby="navbar-preview-title">
+              <div class="editor-preview__header">
+                <p class="eyebrow">Preview</p>
+                <h2 id="navbar-preview-title">Rendered Bootstrap navbar</h2>
+              </div>
+              <div class="editor-canvas editor-canvas--navbar">
+                <div class="navbar-preview-shell">
+                  <div class="navbar-preview-frame">
+                    <div id="navbar-preview-surface" class="navbar-preview-backdrop"></div>
+                  </div>
+                  <p class="navbar-preview-hint">
+                    Tip: choose <strong>Always collapsed</strong> to exercise the
+                    real Bootstrap toggler on wider screens.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section class="editor-code" aria-labelledby="navbar-code-title">
+              <div class="editor-code__header">
+                <p class="eyebrow">Live code</p>
+                <h2 id="navbar-code-title">Generated HTML, TypeScript, and CSS</h2>
+              </div>
+
+              <div class="code-snippet-list">
+                <label class="code-snippet">
+                  <span>HTML</span>
+                  <textarea
+                    id="navbar-html-code"
+                    class="code-box"
+                    readonly
+                    spellcheck="false"
+                    rows="18"
+                  ></textarea>
+                </label>
+
+                <label class="code-snippet">
+                  <span>TypeScript</span>
+                  <textarea
+                    id="navbar-typescript-code"
+                    class="code-box"
+                    readonly
+                    spellcheck="false"
+                    rows="20"
+                  ></textarea>
+                </label>
+
+                <label class="code-snippet">
+                  <span>CSS</span>
+                  <textarea
+                    id="navbar-css-code"
+                    class="code-box"
+                    readonly
+                    spellcheck="false"
+                    rows="18"
+                  ></textarea>
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <aside class="editor-panel" aria-labelledby="navbar-editor-panel-title">
+            <div class="editor-panel__header">
+              <p class="eyebrow">Properties</p>
+              <h2 id="navbar-editor-panel-title">Edit the navbar</h2>
+            </div>
+
+            <form id="bootstrap-navbar-editor-form" class="editor-form">
+              <label class="control-group">
+                <span>Brand text</span>
+                <input
+                  id="navbar-brand-text-input"
+                  name="navbar-brand-text-input"
+                  type="text"
+                  value="Navbar Lab"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Brand href</span>
+                <input
+                  id="navbar-brand-href-input"
+                  name="navbar-brand-href-input"
+                  type="text"
+                  value="#top"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Link 1 label</span>
+                <input
+                  id="navbar-link-1-label-input"
+                  name="navbar-link-1-label-input"
+                  type="text"
+                  value="Home"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Link 1 href</span>
+                <input
+                  id="navbar-link-1-href-input"
+                  name="navbar-link-1-href-input"
+                  type="text"
+                  value="#home"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Link 2 label</span>
+                <input
+                  id="navbar-link-2-label-input"
+                  name="navbar-link-2-label-input"
+                  type="text"
+                  value="Features"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Link 2 href</span>
+                <input
+                  id="navbar-link-2-href-input"
+                  name="navbar-link-2-href-input"
+                  type="text"
+                  value="#features"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Link 3 label</span>
+                <input
+                  id="navbar-link-3-label-input"
+                  name="navbar-link-3-label-input"
+                  type="text"
+                  value="Pricing"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Link 3 href</span>
+                <input
+                  id="navbar-link-3-href-input"
+                  name="navbar-link-3-href-input"
+                  type="text"
+                  value="#pricing"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Active link</span>
+                <select id="navbar-active-link-input" name="navbar-active-link-input">
+                  <option value="none">None</option>
+                  <option value="1" selected>Link 1</option>
+                  <option value="2">Link 2</option>
+                  <option value="3">Link 3</option>
+                </select>
+              </label>
+
+              <label class="control-group">
+                <span>Theme mode</span>
+                <select id="navbar-theme-input" name="navbar-theme-input">
+                  <option value="dark" selected>Dark</option>
+                  <option value="light">Light</option>
+                </select>
+              </label>
+
+              <label class="control-group">
+                <span>Expand breakpoint</span>
+                <select id="navbar-expand-mode-input" name="navbar-expand-mode-input">
+                  <option value="collapsed">Always collapsed</option>
+                  <option value="sm">Expand from sm</option>
+                  <option value="md">Expand from md</option>
+                  <option value="lg" selected>Expand from lg</option>
+                  <option value="xl">Expand from xl</option>
+                  <option value="xxl">Expand from xxl</option>
+                  <option value="expanded">Always expanded</option>
+                </select>
+              </label>
+
+              <label class="control-group">
+                <span>Content width</span>
+                <select id="navbar-container-mode-input" name="navbar-container-mode-input">
+                  <option value="centered" selected>Centered</option>
+                  <option value="fluid">Fluid</option>
+                </select>
+              </label>
+
+              <label class="control-group">
+                <span>Shadow depth</span>
+                <select id="navbar-shadow-depth-input" name="navbar-shadow-depth-input">
+                  <option value="none">None</option>
+                  <option value="sm">Soft</option>
+                  <option value="md" selected>Medium</option>
+                  <option value="lg">Strong</option>
+                </select>
+              </label>
+
+              <label class="control-group">
+                <span>Background color</span>
+                <input
+                  id="navbar-background-color-input"
+                  name="navbar-background-color-input"
+                  type="color"
+                  value="#0f172a"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Text color</span>
+                <input
+                  id="navbar-text-color-input"
+                  name="navbar-text-color-input"
+                  type="color"
+                  value="#e5eefc"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Accent color</span>
+                <input
+                  id="navbar-accent-color-input"
+                  name="navbar-accent-color-input"
+                  type="color"
+                  value="#7dd3fc"
+                />
+              </label>
+            </form>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>Web UI Sandbox</p>
+        <p>&copy; <span data-current-year></span></p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="assets/js/bootstrap-navbar-editor.js"></script>
+  </body>
+</html>

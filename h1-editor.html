@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>H1 Editor | Web UI Sandbox</title>
+    <meta
+      name="description"
+      content="Interactive h1 editor page with a live preview and editable HTML tag properties."
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body data-page="h1-editor.html">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html">Web UI Sandbox</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a data-nav-link href="index.html">Home</a>
+          <a data-nav-link href="services.html">Services</a>
+          <a data-nav-link href="contact.html">Contact</a>
+          <a data-nav-link href="h1-editor.html">H1 Editor</a>
+          <a data-nav-link href="card-editor.html">Card Editor</a>
+          <a data-nav-link href="bootstrap-navbar-editor.html">Navbar Editor</a>
+          <a data-nav-link href="bootstrap-navbar-card-editor.html">Navbar + Card</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="container">
+          <p class="eyebrow">Interactive editor</p>
+          <h1>Configure an h1 tag with live visual feedback.</h1>
+          <p class="page-intro__text">
+            Edit the properties on the right to change the previewed
+            <code>&lt;h1&gt;</code> instantly.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container editor-layout">
+          <div class="editor-column">
+            <section class="editor-preview" aria-labelledby="preview-title">
+              <div class="editor-preview__header">
+                <p class="eyebrow">Preview</p>
+                <h2 id="preview-title">Rendered h1</h2>
+              </div>
+              <div class="editor-canvas">
+                <h1 id="h1-preview" class="editor-heading">HTML tag h1</h1>
+              </div>
+            </section>
+
+            <section class="editor-code" aria-labelledby="generated-code-title">
+              <div class="editor-code__header">
+                <p class="eyebrow">Live code</p>
+                <h2 id="generated-code-title">Generated HTML, TypeScript, and CSS</h2>
+              </div>
+
+              <div class="code-snippet-list">
+                <label class="code-snippet">
+                  <span>HTML</span>
+                  <textarea
+                    id="html-code"
+                    class="code-box"
+                    readonly
+                    spellcheck="false"
+                    rows="4"
+                  ></textarea>
+                </label>
+
+                <label class="code-snippet">
+                  <span>TypeScript</span>
+                  <textarea
+                    id="typescript-code"
+                    class="code-box"
+                    readonly
+                    spellcheck="false"
+                    rows="12"
+                  ></textarea>
+                </label>
+
+                <label class="code-snippet">
+                  <span>CSS</span>
+                  <textarea
+                    id="css-code"
+                    class="code-box"
+                    readonly
+                    spellcheck="false"
+                    rows="12"
+                  ></textarea>
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <aside class="editor-panel" aria-labelledby="editor-panel-title">
+            <div class="editor-panel__header">
+              <p class="eyebrow">Properties</p>
+              <h2 id="editor-panel-title">Edit the h1 tag</h2>
+            </div>
+
+            <form id="h1-editor-form" class="editor-form">
+              <label class="control-group">
+                <span>Text content</span>
+                <input
+                  id="heading-text"
+                  name="heading-text"
+                  type="text"
+                  value="HTML tag h1"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="control-group">
+                <span>Text color</span>
+                <input id="text-color" name="text-color" type="color" value="#e5eefc" />
+              </label>
+
+              <label class="control-group">
+                <span>Background color</span>
+                <input id="background-color" name="background-color" type="color" value="#0f172a" />
+              </label>
+
+              <label class="control-group">
+                <span>Font size</span>
+                <div class="control-inline">
+                  <input
+                    id="font-size"
+                    name="font-size"
+                    type="range"
+                    min="24"
+                    max="96"
+                    step="1"
+                    value="64"
+                  />
+                  <output id="font-size-value" for="font-size">64px</output>
+                </div>
+              </label>
+
+              <label class="control-group">
+                <span>Font weight</span>
+                <select id="font-weight" name="font-weight">
+                  <option value="400">400</option>
+                  <option value="500">500</option>
+                  <option value="600">600</option>
+                  <option value="700" selected>700</option>
+                  <option value="800">800</option>
+                  <option value="900">900</option>
+                </select>
+              </label>
+
+              <label class="control-group">
+                <span>Text alignment</span>
+                <select id="text-align" name="text-align">
+                  <option value="left" selected>Left</option>
+                  <option value="center">Center</option>
+                  <option value="right">Right</option>
+                </select>
+              </label>
+
+              <label class="control-group">
+                <span>Letter spacing</span>
+                <div class="control-inline">
+                  <input
+                    id="letter-spacing"
+                    name="letter-spacing"
+                    type="range"
+                    min="0"
+                    max="12"
+                    step="0.5"
+                    value="0"
+                  />
+                  <output id="letter-spacing-value" for="letter-spacing">0px</output>
+                </div>
+              </label>
+
+              <label class="control-group">
+                <span>Text transform</span>
+                <select id="text-transform" name="text-transform">
+                  <option value="none" selected>None</option>
+                  <option value="uppercase">Uppercase</option>
+                  <option value="lowercase">Lowercase</option>
+                  <option value="capitalize">Capitalize</option>
+                </select>
+              </label>
+
+              <label class="control-group">
+                <span>Padding</span>
+                <div class="control-inline">
+                  <input
+                    id="padding"
+                    name="padding"
+                    type="range"
+                    min="0"
+                    max="64"
+                    step="2"
+                    value="24"
+                  />
+                  <output id="padding-value" for="padding">24px</output>
+                </div>
+              </label>
+
+              <label class="control-group">
+                <span>Border radius</span>
+                <div class="control-inline">
+                  <input
+                    id="border-radius"
+                    name="border-radius"
+                    type="range"
+                    min="0"
+                    max="48"
+                    step="2"
+                    value="16"
+                  />
+                  <output id="border-radius-value" for="border-radius">16px</output>
+                </div>
+              </label>
+            </form>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>Web UI Sandbox</p>
+        <p>&copy; <span data-current-year></span></p>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/h1-editor.js"></script>
+  </body>
+</html>

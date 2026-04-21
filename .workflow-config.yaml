@@ -1,0 +1,246 @@
+# AI Workflow Automation Configuration
+# Project: web_ui_sandbox
+
+project:
+  name: "web_ui_sandbox"
+  type: "static-site"
+  description: "Static multi-page HTML, CSS, and TypeScript UI sandbox with interactive editor pages"
+  kind: "static_website"
+  version: "1.0.0"
+
+tech_stack:
+  primary_language: "typescript"
+  secondary_languages:
+    - "html"
+    - "css"
+  build_system: "npm"
+  test_framework: "custom"
+  test_command: "npm test"
+  lint_command: "npm run typecheck"
+  lint_commands:
+    typescript: "npm run typecheck"
+    markdown: "true"
+
+structure:
+  source_dirs:
+    - src
+    - styles
+  test_dirs:
+    - src
+  docs_dirs:
+    - docs
+  static_assets:
+    - assets
+    - "*.html"
+
+version:
+  config_files: []
+  service_worker_files: []
+
+skills:
+  version_sync:
+    command: "npm run build"
+    check_command: "npm test"
+    description: "Rebuild generated browser assets and confirm the TypeScript verification pass"
+
+ai_personas:
+  enabled:
+    - ux_analyst
+    - accessibility_expert
+    - documentation_expert
+    - technical_writer
+    - code_quality_analyst
+    - git_specialist
+    - devops_engineer
+    - dependency_analyst
+    - typescript_reviewer
+  disabled:
+    - test_engineer
+    - aws_serverless_engineer
+    - api_designer
+    - prompt_engineer
+    - async_performance_engineer
+    - performance_engineer
+    - security_expert
+    - architecture_reviewer
+
+workflow:
+  settings:
+    auto_mode: false
+    parallel_execution: true
+    smart_execution: true
+    ml_optimize: false
+    multi_stage: false
+    auto_commit: false
+
+  stages:
+    quick:
+      enabled: true
+      steps: [step_00, step_01, step_02]
+    medium:
+      enabled: true
+      steps: [step_00, step_0b, step_01, step_02, step_03, step_04, step_05, step_08, step_10]
+    full:
+      enabled: true
+      steps: [step_00, step_0b, step_01, step_01_5, step_02, step_02_5, step_03, step_04, step_05, step_08, step_09, step_10, step_13, step_15, step_19, step_22, step_23, step_17, step_0f, step_12]
+
+  steps:
+    - id: step_00
+      name: "Pre-Analysis"
+      description: "Analyze project structure and detect changes across HTML, CSS, and TypeScript editor pages"
+      enabled: true
+      dependencies: []
+
+    - id: step_0b
+      name: "Bootstrap Documentation"
+      description: "Generate missing core docs for the static UI sandbox"
+      enabled: true
+      dependencies:
+        - step_00
+
+    - id: step_01
+      name: "Documentation Updates"
+      description: "Review and update README and project documentation"
+      enabled: true
+      dependencies:
+        - step_00
+
+    - id: step_01_5
+      name: "Copilot Instructions Validation"
+      description: "Refresh .github/copilot-instructions.md against live repo facts"
+      enabled: true
+      dependencies:
+        - step_01
+
+    - id: step_02
+      name: "Consistency Analysis"
+      description: "Check consistency between docs, TypeScript modules, and static pages"
+      enabled: true
+      dependencies:
+        - step_01_5
+
+    - id: step_02_5
+      name: "Documentation Optimization"
+      description: "Consolidate and optimize markdown docs"
+      enabled: true
+      dependencies:
+        - step_02
+
+    - id: step_03
+      name: "Script References"
+      description: "Validate package.json script references and documentation cross-links"
+      enabled: true
+      dependencies:
+        - step_02
+
+    - id: step_04
+      name: "Configuration Validation"
+      description: "Validate package.json, tsconfig.json, and workflow config alignment"
+      enabled: true
+      dependencies:
+        - step_00
+
+    - id: step_05
+      name: "Directory Structure"
+      description: "Validate the static site structure and editor module organization"
+      enabled: true
+      dependencies:
+        - step_04
+
+    - id: step_06
+      name: "Test Review"
+      description: "Review the current verification setup and identify test gaps"
+      enabled: false
+      dependencies:
+        - step_05
+
+    - id: step_07
+      name: "Test Generation"
+      description: "Generate tests if the project later adds a runnable test framework"
+      enabled: false
+      dependencies:
+        - step_06
+
+    - id: step_08
+      name: "Test Execution"
+      description: "Run the configured TypeScript verification command"
+      enabled: true
+      dependencies:
+        - step_05
+
+    - id: step_09
+      name: "Dependency Analysis"
+      description: "Review npm dependencies and CDN-delivered Bootstrap usage"
+      enabled: true
+      dependencies:
+        - step_08
+
+    - id: step_10
+      name: "Code Quality"
+      description: "Run TypeScript quality checks and static analysis"
+      enabled: true
+      dependencies:
+        - step_09
+
+    - id: step_13
+      name: "Markdown Linting"
+      description: "Review markdown quality across project docs"
+      enabled: true
+      dependencies:
+        - step_10
+
+    - id: step_14
+      name: "Prompt Engineering"
+      description: "Prompt engineering review is not relevant to this project"
+      enabled: false
+      dependencies:
+        - step_13
+
+    - id: step_15
+      name: "UX Analysis"
+      description: "Review editor usability, responsive layout, and accessibility affordances"
+      enabled: true
+      dependencies:
+        - step_13
+
+    - id: step_19
+      name: "TypeScript Review"
+      description: "Review TypeScript strictness and module patterns"
+      enabled: true
+      dependencies:
+        - step_15
+
+    - id: step_22
+      name: "Accessibility Review"
+      description: "Review semantic HTML, navigation, and editor accessibility"
+      enabled: true
+      dependencies:
+        - step_19
+
+    - id: step_23
+      name: "Performance Review"
+      description: "Review front-end performance characteristics for the static site"
+      enabled: true
+      dependencies:
+        - step_22
+
+    - id: step_17
+      name: "Workflow Summary"
+      description: "Generate a workflow summary report"
+      enabled: true
+      dependencies:
+        - step_23
+
+    - id: step_0f
+      name: "Commit Artifacts"
+      description: "Commit workflow artifacts if desired"
+      enabled: true
+      dependencies:
+        - step_17
+
+    - id: step_12
+      name: "Git Finalization"
+      description: "Stage and finalize changes"
+      enabled: true
+      dependencies:
+        - step_0f

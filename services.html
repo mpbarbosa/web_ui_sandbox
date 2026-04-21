@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services | Web UI Sandbox</title>
+    <meta
+      name="description"
+      content="Services page for the Web UI Sandbox multi-page TypeScript starter."
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body data-page="services.html">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html">Web UI Sandbox</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a data-nav-link href="index.html">Home</a>
+          <a data-nav-link href="services.html">Services</a>
+          <a data-nav-link href="contact.html">Contact</a>
+          <a data-nav-link href="h1-editor.html">H1 Editor</a>
+          <a data-nav-link href="card-editor.html">Card Editor</a>
+          <a data-nav-link href="bootstrap-navbar-editor.html">Navbar Editor</a>
+          <a data-nav-link href="bootstrap-navbar-card-editor.html">Navbar + Card</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="container">
+          <p class="eyebrow">Services page</p>
+          <h1>Showcase offerings, workstreams, or product areas.</h1>
+          <p class="page-intro__text">
+            This page demonstrates a second HTML entry point with its own
+            TypeScript module and shared styling language.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Offerings</p>
+            <h2>Service cards rendered from typed data</h2>
+          </div>
+          <div id="services-grid" class="card-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Delivery</p>
+            <h2>Reusable step list component</h2>
+          </div>
+          <div id="services-process" class="stack-list" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>Web UI Sandbox</p>
+        <p>&copy; <span data-current-year></span></p>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/services.js"></script>
+  </body>
+</html>

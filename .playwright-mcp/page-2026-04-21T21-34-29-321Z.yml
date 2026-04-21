@@ -1,0 +1,206 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "Web UI Sandbox" [ref=e4] [cursor=pointer]:
+        - /url: index.html
+      - navigation "Main navigation" [ref=e5]:
+        - link "Home" [ref=e6] [cursor=pointer]:
+          - /url: index.html
+        - link "Services" [ref=e7] [cursor=pointer]:
+          - /url: services.html
+        - link "Contact" [ref=e8] [cursor=pointer]:
+          - /url: contact.html
+        - link "H1 Editor" [ref=e9] [cursor=pointer]:
+          - /url: h1-editor.html
+        - link "Card Editor" [ref=e10] [cursor=pointer]:
+          - /url: card-editor.html
+        - link "Navbar Editor" [ref=e11] [cursor=pointer]:
+          - /url: bootstrap-navbar-editor.html
+        - link "Navbar + Card" [ref=e12] [cursor=pointer]:
+          - /url: bootstrap-navbar-card-editor.html
+  - main [ref=e13]:
+    - generic [ref=e15]:
+      - paragraph [ref=e16]: Interactive editor
+      - heading "Compose a Bootstrap navbar whose collapse reveals a content card." [level=1] [ref=e17]
+      - paragraph [ref=e18]: Configure the navbar and the nested card on the right to keep the live preview and generated code in sync.
+    - generic [ref=e20]:
+      - generic [ref=e21]:
+        - region "Rendered navbar with nested card" [ref=e22]:
+          - generic [ref=e23]:
+            - paragraph [ref=e24]: Preview
+            - heading "Rendered navbar with nested card" [level=2] [ref=e25]
+          - generic [ref=e27]:
+            - navigation [ref=e30]:
+              - generic [ref=e31]:
+                - link "Product Deck" [ref=e32] [cursor=pointer]:
+                  - /url: "#top"
+                - generic [ref=e34]:
+                  - list [ref=e35]:
+                    - listitem [ref=e36]:
+                      - link "Overview" [ref=e37] [cursor=pointer]:
+                        - /url: "#overview"
+                    - listitem [ref=e38]:
+                      - link "Features" [ref=e39] [cursor=pointer]:
+                        - /url: "#features"
+                    - listitem [ref=e40]:
+                      - link "Pricing" [ref=e41] [cursor=pointer]:
+                        - /url: "#pricing"
+                  - article [ref=e43]:
+                    - generic [ref=e44]:
+                      - generic [ref=e45]:
+                        - paragraph [ref=e46]: Featured inside collapse
+                        - paragraph [ref=e47]: $64
+                      - heading "Launch-ready promo card" [level=3] [ref=e48]
+                      - paragraph [ref=e49]: Reveal a supporting content card directly inside the Bootstrap navbar collapse area to highlight a featured offer, update, or CTA.
+                      - link "Open details" [ref=e51] [cursor=pointer]:
+                        - /url: "#details"
+            - paragraph [ref=e52]:
+              - text: "Tip: use"
+              - strong [ref=e53]: Always collapsed
+              - text: to test the toggler, then open the menu to reveal the nested card.
+        - region "Generated HTML, TypeScript, and CSS" [ref=e54]:
+          - generic [ref=e55]:
+            - paragraph [ref=e56]: Live code
+            - heading "Generated HTML, TypeScript, and CSS" [level=2] [ref=e57]
+          - generic [ref=e58]:
+            - generic [ref=e59]:
+              - generic [ref=e60]: HTML
+              - textbox "HTML" [ref=e61]: <!-- Requires Bootstrap 5 CSS + bundle JS --> <nav class="navbar generated-bootstrap-navbar navbar-expand-lg shadow" data-bs-theme="dark"> <div class="container-xxl"> <a class="navbar-brand" href="#top">Product Deck</a> <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#app-navbar-card" aria-controls="app-navbar-card" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button> <div class="collapse navbar-collapse" id="app-navbar-card"> <div class="generated-bootstrap-navbar__collapse-panel w-100"> <ul class="navbar-nav"> <li class="nav-item"> <a class="nav-link active" href="#overview" aria-current="page">Overview</a> </li> <li class="nav-item"> <a class="nav-link" href="#features">Features</a> </li> <li class="nav-item"> <a class="nav-link" href="#pricing">Pricing</a> </li> </ul> <div class="generated-bootstrap-navbar__collapse-card"> <article class="generated-content-card"> <div class="generated-content-card__body"> <div class="generated-content-card__meta"> <p class="generated-content-card__subtitle">Featured inside collapse</p> <p class="generated-content-card__price">$64</p> </div> <h3 class="generated-content-card__title">Launch-ready promo card</h3> <p class="generated-content-card__description">Reveal a supporting content card directly inside the Bootstrap navbar collapse area to highlight a featured offer, update, or CTA.</p> <div class="generated-content-card__actions"> <a class="generated-content-card__button" href="#details">Open details</a> </div> </div> </article> </div> </div> </div> </div> </nav>
+            - generic [ref=e62]:
+              - generic [ref=e63]: TypeScript
+              - textbox "TypeScript" [ref=e64]: "const layoutState = { navbar: { brandText: \"Product Deck\", brandHref: \"#top\", links: [ { \"label\": \"Overview\", \"href\": \"#overview\", \"active\": true }, { \"label\": \"Features\", \"href\": \"#features\", \"active\": false }, { \"label\": \"Pricing\", \"href\": \"#pricing\", \"active\": false } ], theme: \"dark\", backgroundColor: \"#0f172a\", textColor: \"#e5eefc\", accentColor: \"#7dd3fc\", }, card: { title: \"Launch-ready promo card\", description: \"Reveal a supporting content card directly inside the Bootstrap navbar collapse area to highlight a featured offer, update, or CTA.\", buttonLabel: \"Open details\", buttonHref: \"#details\", backgroundColor: \"#111827\", textColor: \"#e5eefc\", accentColor: \"#7dd3fc\", }, }; const navbar = document.querySelector<HTMLElement>(\".generated-bootstrap-navbar\"); const brand = navbar?.querySelector<HTMLAnchorElement>(\".navbar-brand\"); const navLinks = navbar?.querySelectorAll<HTMLAnchorElement>(\".nav-link\"); const card = navbar?.querySelector<HTMLElement>(\".generated-content-card\"); const cardTitle = card?.querySelector<HTMLElement>(\".generated-content-card__title\"); const cardDescription = card?.querySelector<HTMLElement>(\".generated-content-card__description\"); const cardButton = card?.querySelector<HTMLAnchorElement>(\".generated-content-card__button\"); if (navbar && brand && navLinks && card && cardTitle && cardDescription && cardButton) { navbar.dataset.bsTheme = layoutState.navbar.theme; navbar.style.backgroundColor = layoutState.navbar.backgroundColor; brand.textContent = layoutState.navbar.brandText; brand.href = layoutState.navbar.brandHref; navLinks.forEach((link, index) => { const nextLink = layoutState.navbar.links[index]; if (!nextLink) { return; } link.textContent = nextLink.label; link.href = nextLink.href; link.classList.toggle(\"active\", nextLink.active); link.toggleAttribute(\"aria-current\", nextLink.active); }); cardTitle.textContent = layoutState.card.title; cardDescription.textContent = layoutState.card.description; cardButton.textContent = layoutState.card.buttonLabel; cardButton.href = layoutState.card.buttonHref; }"
+            - generic [ref=e65]:
+              - generic [ref=e66]: CSS
+              - textbox "CSS" [ref=e67]: "/* Requires Bootstrap 5 CSS */ .generated-bootstrap-navbar { background-color: #0f172a; --bs-navbar-color: rgba(229, 238, 252, 0.78); --bs-navbar-hover-color: #7dd3fc; --bs-navbar-active-color: #7dd3fc; --bs-navbar-brand-color: #e5eefc; --bs-navbar-brand-hover-color: #7dd3fc; --bs-navbar-toggler-border-color: rgba(229, 238, 252, 0.28); --bs-navbar-toggler-icon-bg: url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Cpath%20stroke%3D%22%23e5eefc%22%20stroke-linecap%3D%22round%22%20stroke-miterlimit%3D%2210%22%20stroke-width%3D%222%22%20d%3D%22M4%207h22M4%2015h22M4%2023h22%22%2F%3E%3C%2Fsvg%3E\"); } .generated-bootstrap-navbar__collapse-panel { display: grid; gap: 1rem; width: 100%; padding-top: 1rem; } .generated-bootstrap-navbar__collapse-card { width: min(100%, 22rem); } .generated-content-card { display: grid; gap: 1.25rem; width: 100%; padding: 28px; border-radius: 20px; background-color: #111827; color: #e5eefc; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.24); } .generated-content-card__button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.7rem 1rem; border-radius: 999px; text-decoration: none; background-color: #7dd3fc; color: #082f49; } @media (min-width: 992px) { .generated-bootstrap-navbar__collapse-card { margin-left: auto; } }"
+      - complementary "Edit the navbar and card" [ref=e68]:
+        - generic [ref=e69]:
+          - paragraph [ref=e70]: Properties
+          - heading "Edit the navbar and card" [level=2] [ref=e71]
+        - generic [ref=e72]:
+          - region "Collapse shell" [ref=e73]:
+            - generic [ref=e74]:
+              - paragraph [ref=e75]: Navbar
+              - heading "Collapse shell" [level=3] [ref=e76]
+            - generic [ref=e77]:
+              - generic [ref=e78]: Brand text
+              - textbox "Brand text" [ref=e79]: Product Deck
+            - generic [ref=e80]:
+              - generic [ref=e81]: Brand href
+              - textbox "Brand href" [ref=e82]: "#top"
+            - generic [ref=e83]:
+              - generic [ref=e84]: Link 1 label
+              - textbox "Link 1 label" [ref=e85]: Overview
+            - generic [ref=e86]:
+              - generic [ref=e87]: Link 1 href
+              - textbox "Link 1 href" [ref=e88]: "#overview"
+            - generic [ref=e89]:
+              - generic [ref=e90]: Link 2 label
+              - textbox "Link 2 label" [ref=e91]: Features
+            - generic [ref=e92]:
+              - generic [ref=e93]: Link 2 href
+              - textbox "Link 2 href" [ref=e94]: "#features"
+            - generic [ref=e95]:
+              - generic [ref=e96]: Link 3 label
+              - textbox "Link 3 label" [ref=e97]: Pricing
+            - generic [ref=e98]:
+              - generic [ref=e99]: Link 3 href
+              - textbox "Link 3 href" [ref=e100]: "#pricing"
+            - generic [ref=e101]:
+              - generic [ref=e102]: Active link
+              - combobox "Active link" [ref=e103]:
+                - option "None"
+                - option "Link 1" [selected]
+                - option "Link 2"
+                - option "Link 3"
+            - generic [ref=e104]:
+              - generic [ref=e105]: Theme mode
+              - combobox "Theme mode" [ref=e106]:
+                - option "Dark" [selected]
+                - option "Light"
+            - generic [ref=e107]:
+              - generic [ref=e108]: Expand breakpoint
+              - combobox "Expand breakpoint" [ref=e109]:
+                - option "Always collapsed"
+                - option "Expand from sm"
+                - option "Expand from md"
+                - option "Expand from lg" [selected]
+                - option "Expand from xl"
+                - option "Expand from xxl"
+                - option "Always expanded"
+            - generic [ref=e110]:
+              - generic [ref=e111]: Content width
+              - combobox "Content width" [ref=e112]:
+                - option "Centered" [selected]
+                - option "Fluid"
+            - generic [ref=e113]:
+              - generic [ref=e114]: Navbar shadow depth
+              - combobox "Navbar shadow depth" [ref=e115]:
+                - option "None"
+                - option "Soft"
+                - option "Medium" [selected]
+                - option "Strong"
+            - generic [ref=e116]:
+              - generic [ref=e117]: Navbar background color
+              - textbox "Navbar background color" [ref=e118]: "#0f172a"
+            - generic [ref=e119]:
+              - generic [ref=e120]: Navbar text color
+              - textbox "Navbar text color" [ref=e121]: "#e5eefc"
+            - generic [ref=e122]:
+              - generic [ref=e123]: Navbar accent color
+              - textbox "Navbar accent color" [ref=e124]: "#7dd3fc"
+          - region "Nested content block" [ref=e125]:
+            - generic [ref=e126]:
+              - paragraph [ref=e127]: Card
+              - heading "Nested content block" [level=3] [ref=e128]
+            - generic [ref=e129]:
+              - generic [ref=e130]: Subtitle
+              - textbox "Subtitle" [ref=e131]: Featured inside collapse
+            - generic [ref=e132]:
+              - generic [ref=e133]: Price / meta
+              - textbox "Price / meta" [ref=e134]: $64
+            - generic [ref=e135]:
+              - generic [ref=e136]: Title
+              - textbox "Title" [ref=e137]: Launch-ready promo card
+            - generic [ref=e138]:
+              - generic [ref=e139]: Description
+              - textbox "Description" [ref=e140]: Reveal a supporting content card directly inside the Bootstrap navbar collapse area to highlight a featured offer, update, or CTA.
+            - generic [ref=e141]:
+              - generic [ref=e142]: Button label
+              - textbox "Button label" [ref=e143]: Open details
+            - generic [ref=e144]:
+              - generic [ref=e145]: Button href
+              - textbox "Button href" [ref=e146]: "#details"
+            - generic [ref=e147]:
+              - generic [ref=e148]: Image URL
+              - textbox "Image URL" [ref=e149]:
+                - /placeholder: https://example.com/image.jpg
+            - generic [ref=e150]:
+              - generic [ref=e151]: Card background color
+              - textbox "Card background color" [ref=e152]: "#111827"
+            - generic [ref=e153]:
+              - generic [ref=e154]: Card text color
+              - textbox "Card text color" [ref=e155]: "#e5eefc"
+            - generic [ref=e156]:
+              - generic [ref=e157]: Card accent / button color
+              - textbox "Card accent / button color" [ref=e158]: "#7dd3fc"
+            - generic [ref=e159]:
+              - generic [ref=e160]: Card padding
+              - generic [ref=e161]:
+                - slider "Card padding" [ref=e162]: "28"
+                - status [ref=e163]: 28px
+            - generic [ref=e164]:
+              - generic [ref=e165]: Card border radius
+              - generic [ref=e166]:
+                - slider "Card border radius" [ref=e167]: "20"
+                - status [ref=e168]: 20px
+            - generic [ref=e169]:
+              - generic [ref=e170]: Card shadow depth
+              - combobox "Card shadow depth" [ref=e171]:
+                - option "None"
+                - option "Soft" [selected]
+                - option "Medium"
+                - option "Strong"
+  - contentinfo [ref=e172]:
+    - generic [ref=e173]:
+      - paragraph [ref=e174]: Web UI Sandbox
+      - paragraph [ref=e175]: © 2026

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "fileScores": {
+    "assets/js/bootstrap-navbar-card-editor.js": {
+      "score": 100,
+      "issueCount": 0,
+      "lastAnalyzed": "2026-04-21T22:11:50.534Z"
+    },
+    "assets/js/bootstrap-navbar-editor.js": {
+      "score": 100,
+      "issueCount": 0,
+      "lastAnalyzed": "2026-04-21T22:11:50.534Z"
+    },
+    "assets/js/card-editor.js": {
+      "score": 100,
+      "issueCount": 0,
+      "lastAnalyzed": "2026-04-21T22:11:50.534Z"
+    },
+    "assets/js/contact.js": {
+      "score": 100,
+      "issueCount": 0,
+      "lastAnalyzed": "2026-04-21T22:11:50.534Z"
+    },
+    "assets/js/h1-editor.js": {
+      "score": 100,
+      "issueCount": 0,
+      "lastAnalyzed": "2026-04-21T22:11:50.534Z"
+    }
+  }
+}
