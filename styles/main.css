@@ -8,6 +8,7 @@
   --muted: #94a3b8;
   --accent: #7dd3fc;
   --accent-strong: #38bdf8;
+  --focus-ring: rgba(125, 211, 252, 0.38);
   --max-width: 72rem;
   --shadow: 0 24px 50px rgba(15, 23, 42, 0.35);
 }
@@ -36,6 +37,17 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--focus-ring);
 }
 
 img {
@@ -85,6 +97,11 @@ img {
 
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
+  color: var(--text);
+  background: rgba(125, 211, 252, 0.14);
+}
+
+.site-nav a:focus-visible {
   color: var(--text);
   background: rgba(125, 211, 252, 0.14);
 }
@@ -236,6 +253,99 @@ img {
 .stack-item {
   padding: 1.25rem 1.35rem;
   background: var(--panel-alt);
+}
+
+.layer-card-list {
+  display: grid;
+  gap: 1rem;
+  max-width: 56rem;
+  grid-template-columns: var(--layer-card-grid-template-columns, 1fr);
+}
+
+.layer-card {
+  display: grid;
+  gap: 0.9rem;
+  min-height: var(--layer-card-min-height, 180px);
+  padding:
+    var(--layer-card-padding-top, 20px)
+    1.35rem
+    var(--layer-card-padding-bottom, 20px)
+    1.35rem;
+  border: 1px solid rgba(126, 182, 255, 0.16);
+  border-radius: var(--layer-card-radius, 1.25rem);
+  background: var(--layer-card-background, rgba(17, 24, 39, 0.92));
+  box-shadow: var(--layer-card-shadow, var(--shadow));
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.layer-card:hover {
+  transform: translateY(-1px);
+}
+
+.layer-card[data-selected="true"] {
+  border-color: var(--layer-card-accent, var(--accent));
+}
+
+.layer-card:focus-visible {
+  outline: 2px solid var(--layer-card-accent, var(--accent));
+  outline-offset: 3px;
+}
+
+.layer-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.layer-card__header h3 {
+  margin: 0.35rem 0 0;
+  font-size: 1.15rem;
+}
+
+.layer-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.layer-card__status::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.layer-card__status[data-enabled="true"] {
+  border-color: rgba(56, 189, 248, 0.32);
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--layer-card-accent, var(--accent));
+}
+
+.layer-card__description {
+  margin: 0;
+  color: var(--muted);
+}
+
+.layer-card-list[data-show-description="false"] .layer-card__description {
+  display: none;
+}
+
+.layer-card-list[data-show-id="false"] .layer-card .eyebrow {
+  display: none;
 }
 
 .stack-item__index {
@@ -406,6 +516,7 @@ img {
 }
 
 .control-group input[type="text"],
+.control-group input[type="number"],
 .control-group input[type="url"],
 .control-group input[type="color"],
 .control-group select,
@@ -588,6 +699,43 @@ code {
   width: min(100%, 22rem);
 }
 
+.generated-bootstrap-navbar__collapse-slider {
+  width: min(100%, 22rem);
+}
+
+.generated-navbar-slider {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 1rem;
+  background: rgba(15, 23, 42, 0.28);
+}
+
+.generated-navbar-slider__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.generated-navbar-slider__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.generated-navbar-slider__value {
+  color: var(--bs-navbar-active-color, var(--accent));
+  font-weight: 700;
+}
+
+.generated-navbar-slider__input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--bs-navbar-active-color, var(--accent));
+}
+
 .generated-bootstrap-navbar__collapse-card .generated-content-card {
   width: 100%;
 }
@@ -614,6 +762,7 @@ code {
 }
 
 @media (min-width: 992px) {
+  .generated-bootstrap-navbar__collapse-slider,
   .generated-bootstrap-navbar__collapse-card {
     margin-left: auto;
   }
@@ -626,9 +775,28 @@ code {
     align-items: flex-start;
   }
 
+  .layer-card__header {
+    flex-direction: column;
+  }
+
   .hero,
   .page-intro,
   .section {
     padding: 3rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .button:hover {
+    transform: none;
   }
 }

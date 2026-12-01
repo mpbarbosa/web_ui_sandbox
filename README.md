@@ -30,3 +30,16 @@ For a quick verification pass without emitting files:
 ```bash
 npm test
 ```
+
+To run the site locally with a simple static web server:
+
+```bash
+chmod +x ./scripts/serve-local.sh
+./scripts/serve-local.sh
+```
+
+The script serves the repository root at `http://127.0.0.1:8000` by default. You can override the port and host:
+
+```bash
+./scripts/serve-local.sh 8080 0.0.0.0
+```

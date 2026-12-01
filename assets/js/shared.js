@@ -34,6 +34,37 @@ export function renderStackList(containerId, items) {
         return article;
     }));
 }
+export function renderLayerCardList(containerId, layers, selectedLayerIndex = 0) {
+    const container = requireElement(containerId);
+    container.replaceChildren(...layers.map((layer, index) => {
+        const article = document.createElement("article");
+        article.className = "layer-card";
+        article.dataset.layerIndex = String(index);
+        article.dataset.selected = String(index === selectedLayerIndex);
+        article.tabIndex = 0;
+        article.setAttribute("role", "button");
+        article.setAttribute("aria-pressed", String(index === selectedLayerIndex));
+        const header = document.createElement("div");
+        header.className = "layer-card__header";
+        const titleGroup = document.createElement("div");
+        const eyebrow = document.createElement("p");
+        eyebrow.className = "eyebrow";
+        eyebrow.textContent = layer.id;
+        const title = document.createElement("h3");
+        title.textContent = layer.title;
+        titleGroup.append(eyebrow, title);
+        const status = document.createElement("span");
+        status.className = "layer-card__status";
+        status.dataset.enabled = String(layer.defaultEnabled);
+        status.textContent = layer.defaultEnabled ? "Default on" : "Optional";
+        header.append(titleGroup, status);
+        const description = document.createElement("p");
+        description.className = "layer-card__description";
+        description.textContent = layer.description;
+        article.append(header, description);
+        return article;
+    }));
+}
 function markActiveNavigation() {
     const currentPage = document.body.dataset.page ?? window.location.pathname.split("/").pop() ?? "index.html";
     for (const link of document.querySelectorAll("[data-nav-link]")) {

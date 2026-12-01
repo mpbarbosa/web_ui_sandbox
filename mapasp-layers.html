@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MapaSP Layer Cards | Web UI Sandbox</title>
+    <meta
+      name="description"
+      content="A card-based page inspired by the MapaSP left sidebar layer list."
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body data-page="mapasp-layers.html">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html">Web UI Sandbox</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a data-nav-link href="index.html">Home</a>
+          <a data-nav-link href="services.html">Services</a>
+          <a data-nav-link href="mapasp-layers.html">MapaSP Cards</a>
+          <a data-nav-link href="contact.html">Contact</a>
+          <a data-nav-link href="h1-editor.html">H1 Editor</a>
+          <a data-nav-link href="card-editor.html">Card Editor</a>
+          <a data-nav-link href="bootstrap-navbar-editor.html">Navbar Editor</a>
+          <a data-nav-link href="bootstrap-navbar-card-editor.html">Navbar + Card</a>
+          <a data-nav-link href="bootstrap-navbar-slider-card-editor.html"
+            >Navbar + Slider + Card</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="container">
+          <p class="eyebrow">Reference-inspired page</p>
+          <h1>Layer cards based on the MapaSP left panel.</h1>
+          <p class="page-intro__text">
+            This page turns the sidebar layer controls from the MapaSP project into a vertical list
+            of cards, keeping each layer name, identifier, description, and default state.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="container editor-layout">
+          <div class="editor-column">
+            <section class="editor-preview" aria-labelledby="mapasp-layer-list-title">
+              <div class="editor-preview__header">
+                <p class="eyebrow">Layer catalog</p>
+                <h2 id="mapasp-layer-list-title">Sidebar content translated into cards</h2>
+                <p class="page-intro__text">
+                  The styling keeps the dark panel feel from the original sidebar while presenting
+                  the layers as scannable content cards.
+                </p>
+              </div>
+              <div id="mapasp-layer-list" class="layer-card-list" aria-live="polite"></div>
+            </section>
+          </div>
+
+          <aside class="editor-panel" aria-labelledby="mapasp-layer-panel-title">
+            <div class="editor-panel__header">
+              <p class="eyebrow">Properties</p>
+              <h2 id="mapasp-layer-panel-title">Inspect the card pattern</h2>
+            </div>
+
+            <form id="mapasp-layer-editor-form" class="editor-form">
+              <div class="editor-form__section">
+                <div class="editor-form__section-header">
+                  <h3>Reference layer</h3>
+                  <p class="page-intro__text">
+                    Snapshot values based on the currently highlighted MapaSP card style.
+                  </p>
+                </div>
+
+                <label class="control-group">
+                  <span>Layer id</span>
+                  <input
+                    id="mapasp-layer-id-input"
+                    name="mapasp-layer-id-input"
+                    type="text"
+                    value="subprefectures"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Title</span>
+                  <input
+                    id="mapasp-layer-title-input"
+                    name="mapasp-layer-title-input"
+                    type="text"
+                    value="Subprefeituras"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Description</span>
+                  <textarea
+                    id="mapasp-layer-description-input"
+                    name="mapasp-layer-description-input"
+                    rows="4"
+                  >Subprefecture boundaries served from the imported WMS capabilities XML.</textarea>
+                </label>
+
+                <label class="control-group">
+                  <span>Default visibility</span>
+                  <select
+                    id="mapasp-layer-visibility-input"
+                    name="mapasp-layer-visibility-input"
+                  >
+                    <option value="false">Optional</option>
+                    <option value="true" selected>Default on</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="editor-form__section">
+                <div class="editor-form__section-header">
+                  <h3>Card styling</h3>
+                  <p class="page-intro__text">
+                    Reuses the same editor-shell presentation from the card editor page.
+                  </p>
+                </div>
+
+                <label class="control-group">
+                  <span>Background color</span>
+                  <input
+                    id="mapasp-layer-background-color-input"
+                    name="mapasp-layer-background-color-input"
+                    type="color"
+                    value="#111827"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Status accent</span>
+                  <input
+                    id="mapasp-layer-accent-color-input"
+                    name="mapasp-layer-accent-color-input"
+                    type="color"
+                    value="#7dd3fc"
+                  />
+                </label>
+
+                <label class="control-group">
+                  <span>Grid template columns</span>
+                  <input
+                    id="mapasp-layer-grid-template-columns-input"
+                    name="mapasp-layer-grid-template-columns-input"
+                    type="text"
+                    list="mapasp-layer-grid-template-columns-options"
+                    value="1fr"
+                    spellcheck="false"
+                    autocomplete="off"
+                  />
+                </label>
+                <datalist id="mapasp-layer-grid-template-columns-options">
+                  <option value="1fr"></option>
+                  <option value="repeat(2, minmax(0, 1fr))"></option>
+                  <option value="repeat(3, minmax(0, 1fr))"></option>
+                  <option value="minmax(0, 1fr) minmax(0, 1fr)"></option>
+                  <option value="minmax(16rem, 1fr) minmax(16rem, 1fr)"></option>
+                  <option value="repeat(auto-fit, minmax(16rem, 1fr))"></option>
+                  <option value="repeat(auto-fill, minmax(14rem, 1fr))"></option>
+                </datalist>
+
+                <label class="control-group">
+                  <span>Show card description</span>
+                  <div class="control-inline">
+                    <input
+                      id="mapasp-layer-show-description-input"
+                      name="mapasp-layer-show-description-input"
+                      type="checkbox"
+                      checked
+                    />
+                    <output for="mapasp-layer-show-description-input">On</output>
+                  </div>
+                </label>
+
+                <label class="control-group">
+                  <span>Show card id</span>
+                  <div class="control-inline">
+                    <input
+                      id="mapasp-layer-show-id-input"
+                      name="mapasp-layer-show-id-input"
+                      type="checkbox"
+                      checked
+                    />
+                    <output for="mapasp-layer-show-id-input">On</output>
+                  </div>
+                </label>
+
+                <label class="control-group">
+                  <span>Card height</span>
+                  <div class="control-inline">
+                    <input
+                      id="mapasp-layer-card-height-input"
+                      name="mapasp-layer-card-height-input"
+                      type="range"
+                      min="10"
+                      max="360"
+                      step="4"
+                      value="180"
+                    />
+                    <output
+                      id="mapasp-layer-card-height-value"
+                      for="mapasp-layer-card-height-input"
+                    >
+                      180px
+                    </output>
+                  </div>
+                </label>
+
+                <label class="control-group">
+                  <span>Upper inner pad</span>
+                  <div class="control-inline">
+                    <input
+                      id="mapasp-layer-padding-top-input"
+                      name="mapasp-layer-padding-top-input"
+                      type="range"
+                      min="0"
+                      max="80"
+                      step="2"
+                      value="20"
+                    />
+                    <output
+                      id="mapasp-layer-padding-top-value"
+                      for="mapasp-layer-padding-top-input"
+                    >
+                      20px
+                    </output>
+                  </div>
+                </label>
+
+                <label class="control-group">
+                  <span>Lower inner pad</span>
+                  <div class="control-inline">
+                    <input
+                      id="mapasp-layer-padding-bottom-input"
+                      name="mapasp-layer-padding-bottom-input"
+                      type="range"
+                      min="0"
+                      max="80"
+                      step="2"
+                      value="20"
+                    />
+                    <output
+                      id="mapasp-layer-padding-bottom-value"
+                      for="mapasp-layer-padding-bottom-input"
+                    >
+                      20px
+                    </output>
+                  </div>
+                </label>
+
+                <label class="control-group">
+                  <span>Border radius</span>
+                  <div class="control-inline">
+                    <input
+                      id="mapasp-layer-border-radius-input"
+                      name="mapasp-layer-border-radius-input"
+                      type="range"
+                      min="12"
+                      max="32"
+                      step="1"
+                      value="20"
+                    />
+                    <output
+                      id="mapasp-layer-border-radius-value"
+                      for="mapasp-layer-border-radius-input"
+                    >
+                      20px
+                    </output>
+                  </div>
+                </label>
+
+                <label class="control-group">
+                  <span>Shadow depth</span>
+                  <select
+                    id="mapasp-layer-shadow-depth-input"
+                    name="mapasp-layer-shadow-depth-input"
+                  >
+                    <option value="none">None</option>
+                    <option value="soft" selected>Soft</option>
+                    <option value="medium">Medium</option>
+                    <option value="strong">Strong</option>
+                  </select>
+                </label>
+              </div>
+            </form>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>Web UI Sandbox</p>
+        <p>&copy; <span data-current-year></span></p>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/mapasp-layers.js"></script>
+  </body>
+</html>
